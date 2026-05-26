@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>포인트 컬러 비중 분석 기준</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Pretendard', -apple-system, sans-serif;
+    background: #f5f5f3;
+    color: #1a1a1a;
+    padding: 48px 24px;
+    min-height: 100vh;
+  }
+
+  .container { max-width: 720px; margin: 0 auto; }
+
+  .header { margin-bottom: 40px; }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  .header p { font-size: 14px; color: #888; }
+
+  .section { margin-bottom: 32px; }
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #999;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #e8e8e6;
+    overflow: hidden;
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th {
+    background: #fafaf9;
+    color: #999;
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 10px 16px;
+    text-align: left;
+    border-bottom: 1px solid #e8e8e6;
+  }
+  td {
+    padding: 13px 16px;
+    border-bottom: 1px solid #f0f0ee;
+    vertical-align: top;
+    line-height: 1.55;
+  }
+  tr:last-child td { border-bottom: none; }
+  td.sub { font-size: 13px; color: #888; }
+  td strong { font-weight: 500; color: #1a1a1a; }
+
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 9px;
+    border-radius: 20px;
+    letter-spacing: 0.01em;
+  }
+  .badge-in  { background: #e6f4ec; color: #1a7a3e; }
+  .badge-out { background: #fdecea; color: #b03030; }
+  .badge-once { background: #fff3e0; color: #b06000; }
+
+  .unit-box {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #e8e8e6;
+    padding: 16px 20px;
+    font-size: 14px;
+    color: #444;
+    line-height: 1.6;
+  }
+  .unit-box em { font-style: normal; font-weight: 600; color: #1a1a1a; }
+
+  .formula-box {
+    background: #1a1a1a;
+    border-radius: 12px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .formula-box .piece {
+    font-size: 15px;
+    font-weight: 500;
+    color: #fff;
+  }
+  .formula-box .op {
+    font-size: 15px;
+    color: #666;
+  }
+  .formula-box .highlight {
+    color: #00dc64;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>포인트 컬러 비중 분석 기준</h1>
+    <p>컴포넌트 카운팅 방식 · 웹툰 서비스 기준</p>
+  </div>
+
+  <div class="section">
+    <div class="section-label">1. 분석 단위</div>
+    <div class="unit-box">
+      화면(스크린) 단위가 아니라 <em>UI 요소(컴포넌트) 단위</em>로 카운팅
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">2. 요소 분류 및 처리 방식</div>
+    <div class="card">
+      <table>
+        <tr>
+          <th style="width:22%">분류</th>
+          <th style="width:40%">정의 / 예시</th>
+          <th style="width:22%">처리</th>
+          <th style="width:16%">카운팅</th>
+        </tr>
+        <tr>
+          <td><strong>고정 요소</strong></td>
+          <td class="sub">모든/대부분 화면에 반복 등장<br>로고, 탭바, 상단 GNB</td>
+          <td class="sub">1회만 카운팅</td>
+          <td><span class="badge badge-in">포함</span></td>
+        </tr>
+        <tr>
+          <td><strong>화면별 요소</strong></td>
+          <td class="sub">특정 화면에만 등장<br>버튼, 뱃지, 텍스트, 아이콘</td>
+          <td class="sub">화면마다 카운팅</td>
+          <td><span class="badge badge-in">포함</span></td>
+        </tr>
+        <tr>
+          <td><strong>콘텐츠 요소</strong></td>
+          <td class="sub">서비스가 제어 불가한 것<br>썸네일, 배너 이미지</td>
+          <td class="sub">분석 제외</td>
+          <td><span class="badge badge-out">제외</span></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">3. 카운팅 방식</div>
+    <div class="card">
+      <table>
+        <tr>
+          <th style="width:50%">기준</th>
+          <th>설명</th>
+        </tr>
+        <tr>
+          <td><strong>O / X 태깅</strong></td>
+          <td class="sub">그린 쓰임 여부만 판단 · 면적·크기 무관</td>
+        </tr>
+        <tr>
+          <td><strong>조금이라도 그린 쓰이면</strong></td>
+          <td class="sub">✅ 카운팅</td>
+        </tr>
+        <tr>
+          <td><strong>그린 + 다른 색 혼용</strong></td>
+          <td class="sub">✅ 카운팅</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">4. 특수 케이스</div>
+    <div class="card">
+      <table>
+        <tr>
+          <th style="width:55%">케이스</th>
+          <th>처리</th>
+        </tr>
+        <tr>
+          <td><strong>활성/비활성 상태 (탭바 아이콘 등)</strong></td>
+          <td class="sub">활성 상태만 카운팅</td>
+        </tr>
+        <tr>
+          <td><strong>팝업 / 프로모션 배너</strong></td>
+          <td><span class="badge badge-out">제외</span> <span class="sub" style="margin-left:4px">운영성 요소</span></td>
+        </tr>
+        <tr>
+          <td><strong>다크모드 / 라이트모드 혼재</strong></td>
+          <td class="sub">동일 요소로 취급 · 중복 제거</td>
+        </tr>
+        <tr>
+          <td><strong>스크롤 화면 내 반복 요소</strong></td>
+          <td class="sub">1회만 카운팅</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">5. 최종 산출식</div>
+    <div class="formula-box">
+      <span class="piece highlight">포인트 컬러 비중</span>
+      <span class="op">=</span>
+      <span class="piece">그린 쓰인 요소 수</span>
+      <span class="op">÷</span>
+      <span class="piece">전체 요소 수</span>
+      <span class="op">×</span>
+      <span class="piece">100</span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
